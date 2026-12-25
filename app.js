@@ -27,14 +27,14 @@ function item(s,i){const p=src(s.photo);
  <button class="grip" aria-label="${esc(s.name)} 순서 바꾸기. 위아래 화살표 키로도 옮겨요">${ico('<path d="M5 9h14M5 15h14"/>')}</button></li>`}
 // 장소를 누르면 아래에서 올라오는 창
 function detail(id){const A=S.days[day].stops,i=A.findIndex(s=>s.id==id),s=A[i],D=$('#sheet');if(!s)return;sel=id;const p=src(s.photo);
- D.innerHTML=`<div class="detail"><div class="dh"><span class="soft">${i+1}번째 장소</span><button class="x" id="no" aria-label="닫기">×</button></div>${p?`<img class="hero" src="${p}" alt="">`:''}
+ D.innerHTML=`<div class="detail" tabindex="-1"><div class="dh"><span class="soft">${i+1}번째 장소</span><button class="x" id="no" aria-label="닫기">×</button></div>${p?`<img class="hero" src="${p}" alt="">`:''}
  <div><p><span class="soft">${esc(s.time)}</span> ${STAT[s.stat]&&s.stat?`<span class="tag ${s.stat}">${STAT[s.stat]}</span>`:''}</p><h2>${esc(s.name)}</h2>${s.memo?`<p class="memo" style="margin-top:8px">${esc(s.memo)}</p>`:''}</div>
  <div class="row"><a class="btn alt" style="text-align:center;text-decoration:none" href="${gmap(s)}" target="_blank" rel="noopener">구글 지도</a><button class="btn alt" data-did>${s.did?'다녀옴 취소':'다녀왔어요'}</button><button class="btn alt" data-edit>수정</button></div>
  <a class="btn wide" href="${gdir(A[i-1],s)}" target="_blank" rel="noopener">${i?'앞 장소에서 길찾기':'길찾기'}</a></div>`;
  const close=()=>{D.close();D.innerHTML='';D.onclick=null};D.oncancel=e=>{e.preventDefault();close()};D.onclick=e=>{if(e.target==D)close()};$('#no').onclick=close;
  D.querySelector('[data-edit]').onclick=()=>{close();editStop(id)};
  D.querySelector('[data-did]').onclick=()=>{close();const y=scrollY;change(()=>{const x=S.days[day].stops.find(x=>x.id==id);x.did=!x.did},s.did?'다녀옴을 취소했어요':'다녀왔어요로 표시했어요');scrollTo(0,y)};
- D.showModal();D.scrollTop=0}
+ D.showModal();D.firstElementChild.focus({preventScroll:true});D.scrollTop=0}
 function plan(){const d=S.days[day];
  $('#app').innerHTML=`<header><h1>${esc(S.title)}</h1><p class="soft">${md(S.days[0].date)}부터 ${md(S.days.at(-1).date)}까지</p></header>
  <div class="days">${S.days.map((x,i)=>`<button data-day="${i}" aria-pressed="${i==day}"><b>${i+1}일차</b>${md(x.date)} ${wd(x.date)}</button>`).join('')}</div><div class="mapbox"><div id="map" aria-label="${day+1}일차 지도"></div></div>

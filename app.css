@@ -76,3 +76,4 @@ details+details{border-top:1px solid var(--line)}summary{min-height:52px;padding
 @media(min-width:900px){#map{height:40vh}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 a.btn{display:flex;align-items:center;justify-content:center}
+.detail:focus{outline:0}
